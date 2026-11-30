@@ -55,6 +55,4 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
-# Application settings containing secrets
-appsettings.Development.json
-appsettings.Production.json
+
