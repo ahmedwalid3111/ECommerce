@@ -4,9 +4,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ECommerce.Infrastructure.Data
+namespace ECommerce.Infrastructure.Persistence.DbContexts
 {
-    internal class StoreDbContext(DbContextOptions<StoreDbContext>options ):DbContext(options)
+    public class StoreDbContext(DbContextOptions<StoreDbContext>options ):DbContext(options)
     {
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
