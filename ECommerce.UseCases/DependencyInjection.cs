@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using ECommerce.UseCases.Contracts;
+using ECommerce.UseCases.Services;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ECommerce.UseCases
 {
@@ -6,7 +8,10 @@ namespace ECommerce.UseCases
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
-            
+
+            services.AddAutoMapper(c => { },typeof(DependencyInjection).Assembly);
+            services.AddScoped<IProductService, ProductService>();
+
             return services;
         }
     }

@@ -1,0 +1,130 @@
+[
+  {
+    "Name": "Nike Dri-FIT Training T-Shirt",
+    "Description": "Lightweight moisture-wicking t-shirt for training and everyday wear.",
+    "PictureUrl": "images/products/nike-dri-fit-tshirt.png",
+    "Price": 29.99,
+    "BrandId": "8a1f4c2e-3b7d-4e9a-a1c5-2f6d9b0e4a11",
+    "ProductTypeId": "2b8e5d71-4f9a-4c06-a3d8-7e1b0c5f9a12"
+  },
+  {
+    "Name": "Nike Air Max Sneakers",
+    "Description": "Classic cushioned sneakers with a visible Air unit for all-day comfort.",
+    "PictureUrl": "images/products/nike-air-max.png",
+    "Price": 129.99,
+    "BrandId": "8a1f4c2e-3b7d-4e9a-a1c5-2f6d9b0e4a11",
+    "ProductTypeId": "d74b1c8f-2a5e-4d93-86f1-0b9c4e7a2d78"
+  },
+  {
+    "Name": "Adidas Essentials Hoodie",
+    "Description": "Soft fleece hoodie with a kangaroo pocket and ribbed cuffs.",
+    "PictureUrl": "images/products/adidas-essentials-hoodie.png",
+    "Price": 59.99,
+    "BrandId": "c47e9b13-5a2f-4d68-9e04-7b1c3a8f5d22",
+    "ProductTypeId": "2b8e5d71-4f9a-4c06-a3d8-7e1b0c5f9a12"
+  },
+  {
+    "Name": "Adidas Tiro Track Pants",
+    "Description": "Tapered track pants with zip ankles, made for training and casual wear.",
+    "PictureUrl": "images/products/adidas-tiro-track-pants.png",
+    "Price": 49.99,
+    "BrandId": "c47e9b13-5a2f-4d68-9e04-7b1c3a8f5d22",
+    "ProductTypeId": "9d3c7a25-8e1b-4f64-b0a7-4c2d6e9f1b34"
+  },
+  {
+    "Name": "Zara Floral Midi Dress",
+    "Description": "Flowing midi dress with a floral print and adjustable straps.",
+    "PictureUrl": "images/products/zara-floral-midi-dress.png",
+    "Price": 69.90,
+    "BrandId": "1d9a6f84-e2c3-4b17-8f5a-0c4e7d2b9a33",
+    "ProductTypeId": "5a0f2e9c-7d36-4b81-9c4e-8f5a3b1d7c56"
+  },
+  {
+    "Name": "Zara Slim Fit Chinos",
+    "Description": "Slim fit stretch chinos suitable for office and weekend looks.",
+    "PictureUrl": "images/products/zara-slim-fit-chinos.png",
+    "Price": 45.90,
+    "BrandId": "1d9a6f84-e2c3-4b17-8f5a-0c4e7d2b9a33",
+    "ProductTypeId": "9d3c7a25-8e1b-4f64-b0a7-4c2d6e9f1b34"
+  },
+  {
+    "Name": "H&M Oversized Cotton Shirt",
+    "Description": "Relaxed oversized shirt in breathable organic cotton.",
+    "PictureUrl": "images/products/hm-oversized-cotton-shirt.png",
+    "Price": 24.99,
+    "BrandId": "f3b28d57-9c41-4a0e-b6d2-5e8a1f7c3b44",
+    "ProductTypeId": "2b8e5d71-4f9a-4c06-a3d8-7e1b0c5f9a12"
+  },
+  {
+    "Name": "H&M Knitted Beanie",
+    "Description": "Warm ribbed beanie in a soft acrylic and wool blend.",
+    "PictureUrl": "images/products/hm-knitted-beanie.png",
+    "Price": 12.99,
+    "BrandId": "f3b28d57-9c41-4a0e-b6d2-5e8a1f7c3b44",
+    "ProductTypeId": "d74b1c8f-2a5e-4d93-86f1-0b9c4e7a2d78"
+  },
+  {
+    "Name": "Levi's 501 Original Jeans",
+    "Description": "The iconic straight-leg jeans with a button fly and a timeless fit.",
+    "PictureUrl": "images/products/levis-501-original-jeans.png",
+    "Price": 89.50,
+    "BrandId": "6e05c3a9-d8f4-47b2-a39c-1b7f4e0d8c55",
+    "ProductTypeId": "9d3c7a25-8e1b-4f64-b0a7-4c2d6e9f1b34"
+  },
+  {
+    "Name": "Levi's Trucker Denim Jacket",
+    "Description": "Classic denim trucker jacket with chest pockets and a structured fit.",
+    "PictureUrl": "images/products/levis-trucker-jacket.png",
+    "Price": 98.00,
+    "BrandId": "6e05c3a9-d8f4-47b2-a39c-1b7f4e0d8c55",
+    "ProductTypeId": "5a0f2e9c-7d36-4b81-9c4e-8f5a3b1d7c56"
+  },
+  {
+    "Name": "Puma Classic Logo T-Shirt",
+    "Description": "Everyday cotton t-shirt with the classic Puma logo on the chest.",
+    "PictureUrl": "images/products/puma-classic-logo-tshirt.png",
+    "Price": 22.00,
+    "BrandId": "b92d7e46-1f8a-4c35-90eb-6a3d5c2f7e66",
+    "ProductTypeId": "2b8e5d71-4f9a-4c06-a3d8-7e1b0c5f9a12"
+  },
+  {
+    "Name": "Puma Suede Classic Sneakers",
+    "Description": "Retro suede sneakers with a rubber sole and a formstrip side.",
+    "PictureUrl": "images/products/puma-suede-classic.png",
+    "Price": 74.99,
+    "BrandId": "b92d7e46-1f8a-4c35-90eb-6a3d5c2f7e66",
+    "ProductTypeId": "d74b1c8f-2a5e-4d93-86f1-0b9c4e7a2d78"
+  },
+  {
+    "Name": "Uniqlo Ultra Light Down Jacket",
+    "Description": "Packable lightweight down jacket that keeps you warm without bulk.",
+    "PictureUrl": "images/products/uniqlo-ultra-light-down-jacket.png",
+    "Price": 79.90,
+    "BrandId": "4c7a1e98-6b5d-4f23-8c71-9d0e2a4b6f77",
+    "ProductTypeId": "5a0f2e9c-7d36-4b81-9c4e-8f5a3b1d7c56"
+  },
+  {
+    "Name": "Uniqlo Supima Cotton Crew Neck Tee",
+    "Description": "Smooth premium Supima cotton t-shirt with a clean crew neckline.",
+    "PictureUrl": "images/products/uniqlo-supima-crew-tee.png",
+    "Price": 14.90,
+    "BrandId": "4c7a1e98-6b5d-4f23-8c71-9d0e2a4b6f77",
+    "ProductTypeId": "2b8e5d71-4f9a-4c06-a3d8-7e1b0c5f9a12"
+  },
+  {
+    "Name": "Gucci GG Leather Belt",
+    "Description": "Leather belt with a signature double G buckle in antique brass.",
+    "PictureUrl": "images/products/gucci-gg-leather-belt.png",
+    "Price": 450.00,
+    "BrandId": "e1f6b0d3-a749-4e8c-b52f-3c9a7d1e0b88",
+    "ProductTypeId": "d74b1c8f-2a5e-4d93-86f1-0b9c4e7a2d78"
+  },
+  {
+    "Name": "Gucci Silk Evening Dress",
+    "Description": "Elegant silk evening dress with a fitted bodice and a flowing skirt.",
+    "PictureUrl": "images/products/gucci-silk-evening-dress.png",
+    "Price": 1890.00,
+    "BrandId": "e1f6b0d3-a749-4e8c-b52f-3c9a7d1e0b88",
+    "ProductTypeId": "5a0f2e9c-7d36-4b81-9c4e-8f5a3b1d7c56"
+  }
+]

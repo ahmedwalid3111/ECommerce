@@ -6,22 +6,21 @@ namespace ECommerce.Infrastructure.Repositories
 {
     public class UnitOfWork(StoreDbContext dbContext) : IUnitOfWork
     {
-        private readonly ConcurrentDictionary<Type, object> _repos = new ();
+        private readonly Dictionary<Type, object> _repositories = new();
         public IRepository<T> Repository<T>() where T : BaseEntity
         {
-            var type = typeof(T);
-            if(_repos.TryGetValue(type, out var repo))
+            if (!_repositories.TryGetValue(typeof(T), out var repository))
             {
-                return (IRepository<T>)repo;
+                repository = new Repository<T>(dbContext);
+                _repositories[typeof(T)] = repository;
             }
-            var newRepo = new Repository<T>(dbContext);
-            _repos.TryAdd(type, newRepo);
-            return newRepo;
+             
+            return (IRepository<T>)repository;
         }
 
-        public Task<int> SaveChangesAsync(CancellationToken ct = default)
+        public async Task<int> SaveChangesAsync(CancellationToken ct = default)
         {
-            return dbContext.SaveChangesAsync(ct);
+            return await dbContext.SaveChangesAsync(ct);
         }
     }
 }

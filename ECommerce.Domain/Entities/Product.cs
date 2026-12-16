@@ -1,6 +1,4 @@
-﻿using ECommerce.Domain.Common;
-
-namespace ECommerce.Domain.Entities
+﻿namespace ECommerce.Domain.Entities
 {
     public class Product : BaseEntity
     {
@@ -14,15 +12,15 @@ namespace ECommerce.Domain.Entities
         public decimal Price { get; private set; }
 
         public Guid BrandId { get; private set; }
-        public ProductBrand Brand { get; private set; } = null!;
+        public ProductBrand Brand { get; private set; } = default!;
 
         public Guid ProductTypeId { get; private set; }
-        public ProductType ProductType { get; private set; } = null!;
+        public ProductType ProductType { get; private set; } = default!;
 
         // Used by EF Core when loading from the database
         private Product() { }
 
-        public static Result<Product> Create(
+        public static Product Create(
             string name,
             string description,
             string pictureUrl,
@@ -32,86 +30,61 @@ namespace ECommerce.Domain.Entities
         {
             var product = new Product();
 
-            // Each step runs only if the previous one succeeded
-            var result = product.ChangeName(name);
-            if (result.IsSuccess) result = product.ChangeDescription(description);
-            if (result.IsSuccess) result = product.ChangePicture(pictureUrl);
-            if (result.IsSuccess) result = product.ChangePrice(price);
-            if (result.IsSuccess) result = product.ChangeBrand(brandId);
-            if (result.IsSuccess) result = product.ChangeProductType(productTypeId);
+            product.ChangeName(name);
+            product.ChangeDescription(description);
+            product.ChangePicture(pictureUrl);
+            product.ChangePrice(price);
+            product.ChangeBrand(brandId);
+            product.ChangeProductType(productTypeId);
 
-            return result.IsSuccess
-                ? Result<Product>.Success(product)
-                : Result<Product>.Failure(result.Error!);
+            return product;
         }
 
-        public Result ChangeName(string name)
-        {
-            if (string.IsNullOrWhiteSpace(name))
-                return Result.Failure(ProductErrors.NameRequired);
+        public void ChangeName(string name) =>
+            Name = RequireText(name, nameof(Name), NameMaxLength);
 
-            var trimmed = name.Trim();
+        public void ChangeDescription(string description) =>
+            Description = RequireText(description, nameof(Description), DescriptionMaxLength);
 
-            if (trimmed.Length > NameMaxLength)
-                return Result.Failure(ProductErrors.NameTooLong);
+        public void ChangePicture(string pictureUrl) =>
+            PictureUrl = RequireText(pictureUrl, nameof(PictureUrl), PictureUrlMaxLength);
 
-            Name = trimmed;
-            return Result.Success();
-        }
-
-        public Result ChangeDescription(string description)
-        {
-            if (string.IsNullOrWhiteSpace(description))
-                return Result.Failure(ProductErrors.DescriptionRequired);
-
-            var trimmed = description.Trim();
-
-            if (trimmed.Length > DescriptionMaxLength)
-                return Result.Failure(ProductErrors.DescriptionTooLong);
-
-            Description = trimmed;
-            return Result.Success();
-        }
-
-        public Result ChangePicture(string pictureUrl)
-        {
-            if (string.IsNullOrWhiteSpace(pictureUrl))
-                return Result.Failure(ProductErrors.PictureUrlRequired);
-
-            var trimmed = pictureUrl.Trim();
-
-            if (trimmed.Length > PictureUrlMaxLength)
-                return Result.Failure(ProductErrors.PictureUrlTooLong);
-
-            PictureUrl = trimmed;
-            return Result.Success();
-        }
-
-        public Result ChangePrice(decimal newPrice)
+        public void ChangePrice(decimal newPrice)
         {
             if (newPrice <= 0)
-                return Result.Failure(ProductErrors.InvalidPrice);
+                throw new InvalidOperationException("Price must be greater than zero.");
 
             Price = newPrice;
-            return Result.Success();
         }
 
-        public Result ChangeBrand(Guid brandId)
+        public void ChangeBrand(Guid brandId)
         {
             if (brandId == Guid.Empty)
-                return Result.Failure(ProductErrors.BrandRequired);
+                throw new InvalidOperationException("Brand is required.");
 
             BrandId = brandId;
-            return Result.Success();
         }
 
-        public Result ChangeProductType(Guid productTypeId)
+        public void ChangeProductType(Guid productTypeId)
         {
             if (productTypeId == Guid.Empty)
-                return Result.Failure(ProductErrors.TypeRequired);
+                throw new InvalidOperationException("Product type is required.");
 
             ProductTypeId = productTypeId;
-            return Result.Success();
         }
+
+        private static string RequireText(string value, string field, int maxLength)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new InvalidOperationException($"{field} is required.");
+
+            var trimmed = value.Trim();
+
+            if (trimmed.Length > maxLength)
+                throw new InvalidOperationException($"{field} cannot exceed {maxLength} characters.");
+
+            return trimmed;
+        }
+
     }
 }
