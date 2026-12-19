@@ -11,6 +11,7 @@ namespace ECommerce.UseCases
 
             services.AddAutoMapper(c => { },typeof(DependencyInjection).Assembly);
             services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IBasketService, BasketService>();
 
             return services;
         }

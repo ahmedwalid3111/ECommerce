@@ -14,7 +14,7 @@ namespace ECommerce.UseCases.Common
 
         private const int defaultPageSize = 5;
         private const int maxPageSize = 10;
-        private int pageSize;
+        private int pageSize=defaultPageSize;
 
         public int PageSize
         {
